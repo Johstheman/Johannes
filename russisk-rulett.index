@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body id="bakrund">
+    <h1>Russisk Rulette 1P mot CPU</h1>
+    <button onclick="setTimeout(skyt, 500)">Spinn og skyt deg selv</button>
+    <p></p>
+    <div id="rundeNrTxt"></div>
+
+    <script>
+        let txtUt = document.querySelector("p");
+        let rundeNrTxt = document.getElementById("rundeNrTxt");
+        let button = document.querySelector("button");
+        let rundeNr = 0;
+        let background = document.getElementById("bakrund")
+        function skyt() {
+            // 0. Oppdater rundenr
+            rundeNr++;
+            rundeNrTxt.textContent = "Rundenr: " + rundeNr;
+            // 1. Spilleren skyter
+            // TODO: Bruk Math.random() og Math.ceiling til å lage
+            // tilfeldig heltall 1-6
+            let tall = Math.ceil(Math.random() * 6);
+            
+            
+            // 2. Sjekk om du døde (f.eks at tall er lik 1)
+            if (tall == 6) {
+                // Skriv ut du er død
+                // Bruk KI til å finne ut hvordan du lager rød bakgrunn, og bare vise teksten "Du er ferdig!" på skjermen
+                txtUt.textContent = "Du er død!";
+                background.style = "background-color: red;";
+                button.style = "display: none;";
+                return; // Avslutter funksjonen
+            } else {
+                // 3. Du overlevde, nå er det cpu sin tur
+                let tallCPU = Math.ceil(Math.random() * 6);
+                // 4. Sjekk om cpu skjøt seg selv, tallCPU er 1
+                if (tallCPU == 6) {
+                    // 5. HVIS ja,  skriv ut du vant prinsessen og halve kongeriket!
+                    txtUt.textContent = "Du vant prinsessen og halve kongeriket!"
+                } else {
+                    // 6. skriv ut begge overlevde, og nå er det ny runde.
+                    txtUt.textContent = "Begge overlevde, og nå er det ny runde."
+                }
+            }
+        }
+    </script>
+</body>
+</html>
